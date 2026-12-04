@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scout Dashboard — Sports Academy Management System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#101C35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#101C35',
+        'secondary': '#315EF5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFEFFF',
+        'on-secondary-container': '#002584',
+        'background': '#F5F7FB',
+        'on-background': '#101C35',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C35',
+        'surface-container-low': '#FBFCFF',
+        'surface-container': '#EFF1F5',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#45464D',
+        'outline': '#E0E3E6',
+        'outline-variant': '#EFF1F5',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'navy-900': '#0F1B34',
+        'navy-800': '#25304A',
+        'navy-700': '#3B4662',
+        'navy-300': '#9FABCB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" onclick="toggleMobileNav(false)" class="fixed inset-0 bg-primary/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Scout Left Sidebar -->
+    <aside id="sidebar-nav" class="fixed lg:static inset-y-0 left-0 z-50 w-64 bg-primary text-on-primary flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-5 py-5 border-b border-navy-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-on-secondary text-headline-md" aria-hidden="true">travel_explore</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-on-primary leading-tight">Dumka Academy</p>
+              <p class="font-body text-body-sm text-navy-300">Scout Portal</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleMobileNav(false)" aria-label="Close navigation" class="lg:hidden p-1 rounded text-navy-300 hover:text-on-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Scout navigation" class="p-3 flex flex-col gap-1">
+          <a href="ScoutDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary text-on-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg">Scout Dashboard</span>
+          </a>
+          <a href="../scout-directory/ReadyPlayerDirectory.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-navy-300 hover:bg-navy-800 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified</span>
+            <span class="font-label text-label-lg">Ready Directory</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-navy-800">
+        <div class="rounded-lg bg-navy-800 p-3 flex flex-col gap-2">
+          <span class="font-label text-label-md text-navy-300 uppercase tracking-wider">Active Role</span>
+          <span class="font-title text-title-md text-on-primary">Regional Scout</span>
+          <span class="font-body text-body-sm text-navy-300">Only Ready players visible</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline px-6 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileNav(true)" aria-label="Open navigation" class="lg:hidden p-2 rounded border border-outline text-primary hover:bg-surface-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <h1 class="font-headline text-headline-md text-primary">Scout Dashboard</h1>
+            <p class="font-body text-body-sm text-on-surface-variant hidden sm:block">Dumka Sports Academy · Verified Trial Pool</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Notifications" class="relative p-2 rounded-lg border border-outline text-on-surface-variant hover:bg-surface-container hover:text-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-3 border-l border-outline">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-md shrink-0">VR</div>
+            <div class="hidden sm:block text-left">
+              <p class="font-title text-title-md text-primary leading-tight">Vikramaditya Roy</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Regional Scout</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- Scout KPIs & Sport Distribution -->
+        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+          <article class="bg-surface border border-outline rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Total Ready Players</span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Verified</span>
+            </div>
+            <p class="font-display text-display-lg text-primary tabular-nums">4</p>
+            <span class="font-body text-body-sm text-on-surface-variant">≥75% attendance &amp; ≥2 matches</span>
+          </article>
+
+          <article class="bg-surface border border-outline rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+            <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Football Ready</span>
+            <p class="font-display text-display-lg text-secondary tabular-nums">2</p>
+            <span class="font-body text-body-sm text-on-surface-variant">50% of eligible trial pool</span>
+          </article>
+
+          <article class="bg-surface border border-outline rounded-lg p-5 shadow-sm flex flex-col justify-between gap-2 h-full">
+            <span class="font-label text-label-md text-on-surface-variant uppercase tracking-wider">Cricket Ready</span>
+            <p class="font-display text-display-lg text-primary tabular-nums">2</p>
+            <span class="font-body text-body-sm text-on-surface-variant">50% of eligible trial pool</span>
+          </article>
+        </section>
+
+        <!-- Search & Sport Filters -->
+        <section class="bg-surface border border-outline rounded-lg p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="relative flex-1 min-w-[220px] max-w-sm">
+            <span class="material-symbols-outlined text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 text-headline-sm" aria-hidden="true">search</span>
+            <input id="scout-search" type="text" oninput="renderScout()" placeholder="Search eligible players..." class="w-full pl-9 pr-3 py-2 rounded border border-outline bg-surface text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary">
+          </div>
+          <select id="scout-sport" onchange="renderScout()" aria-label="Filter by sport" class="rounded border border-outline bg-surface px-3 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary">
+            <option value="All">All Sports</option>
+            <option value="Football">Football</option>
+            <option value="Cricket">Cricket</option>
+          </select>
+        </section>
+
+        <!-- Eligible Players Directory Table (ONLY Ready players) -->
+        <section class="bg-surface border border-outline rounded-lg overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 border-b border-outline bg-surface-container-low flex items-center justify-between">
+            <h2 class="font-title text-title-md text-primary">Eligible Players Directory</h2>
+            <a href="../scout-directory/ReadyPlayerDirectory.html" class="font-label text-label-md text-secondary hover:underline">Open Full Directory</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container border-b border-outline">
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase"><span class="font-label text-label-md">Player Name</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase"><span class="font-label text-label-md">Age</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase"><span class="font-label text-label-md">Sport</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase"><span class="font-label text-label-md">Attendance</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase"><span class="font-label text-label-md">Matches</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase"><span class="font-label text-label-md">Performance</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase text-right"><span class="font-label text-label-md">Status</span></th>
+                </tr>
+              </thead>
+              <tbody id="scout-tbody" class="divide-y divide-outline-variant">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    var readyOnly = [
+      { name: "Rahul Kumar", age: 18, sport: "Football", attendance: 75, matches: 2, perf: "3 Goals (1.5/match)" },
+      { name: "Rohit Singh", age: 17, sport: "Cricket", attendance: 90, matches: 3, perf: "142 Runs (Avg 47.3)" },
+      { name: "Suresh Hansda", age: 18, sport: "Football", attendance: 85, matches: 4, perf: "4 Assists, 2 Goals" },
+      { name: "Deepak Tudu", age: 17, sport: "Cricket", attendance: 80, matches: 2, perf: "5 Wickets (Econ 4.2)" }
+    ];
+
+    function renderScout() {
+      var q = document.getElementById('scout-search').value.toLowerCase();
+      var sport = document.getElementById('scout-sport').value;
+      var filtered = readyOnly.filter(function(p) {
+        return p.name.toLowerCase().indexOf(q) !== -1 && (sport === 'All' || p.sport === sport);
+      });
+      var tbody = document.getElementById('scout-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-8 text-center text-on-surface-variant">No Ready players match your filter.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(function(p) {
+        return '<tr class="hover:bg-surface-container-low">' +
+          '<td class="px-4 py-3.5 font-title text-title-md text-primary">' + p.name + '</td>' +
+          '<td class="px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">' + p.age + '</td>' +
+          '<td class="px-4 py-3.5 font-body text-body-md text-on-surface">' + p.sport + '</td>' +
+          '<td class="px-4 py-3.5 font-body text-body-md text-primary tabular-nums">' + p.attendance + '%</td>' +
+          '<td class="px-4 py-3.5 font-body text-body-md text-primary tabular-nums">' + p.matches + '</td>' +
+          '<td class="px-4 py-3.5 font-body text-body-md text-secondary font-medium">' + p.perf + '</td>' +
+          '<td class="px-4 py-3.5 text-right"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container"><span class="w-1.5 h-1.5 rounded-full bg-success"></span><span class="font-label text-label-md">Ready</span></span></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function toggleMobileNav(open) {
+      var sidebar = document.getElementById('sidebar-nav');
+      var backdrop = document.getElementById('mobile-backdrop');
+      if (open) { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      else { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    }
+
+    renderScout();
+  </script>
+
+
+</body></html>

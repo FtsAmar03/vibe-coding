@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sessions — Sports Academy Management System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#101C35',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#101C35',
+        'secondary': '#315EF5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFEFFF',
+        'on-secondary-container': '#002584',
+        'background': '#F5F7FB',
+        'on-background': '#101C35',
+        'surface': '#FFFFFF',
+        'on-surface': '#101C35',
+        'surface-container-low': '#FBFCFF',
+        'surface-container': '#EFF1F5',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#45464D',
+        'outline': '#E0E3E6',
+        'outline-variant': '#EFF1F5',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+        'navy-900': '#0F1B34',
+        'navy-800': '#25304A',
+        'navy-700': '#3B4662',
+        'navy-300': '#9FABCB',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="mobile-backdrop" onclick="toggleMobileNav(false)" class="fixed inset-0 bg-primary/50 z-40 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebar-nav" class="fixed lg:static inset-y-0 left-0 z-50 w-64 bg-primary text-on-primary flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter ease-surface-enter shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-5 py-5 border-b border-navy-800 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-on-secondary text-headline-md" aria-hidden="true">sports_soccer</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-on-primary leading-tight" data-design-text-token="title-md">Dumka Academy</p>
+              <p class="font-body text-body-sm text-navy-300" data-design-text-token="body-sm">Sports Management</p>
+            </div>
+          </div>
+          <button type="button" onclick="toggleMobileNav(false)" aria-label="Close navigation" class="lg:hidden p-1 rounded text-navy-300 hover:text-on-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Coach navigation" class="p-3 flex flex-col gap-1">
+          <a href="../coach-dashboard/CoachDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-navy-300 hover:bg-navy-800 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../coach-players/PlayerManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-navy-300 hover:bg-navy-800 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">groups</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Players</span>
+          </a>
+          <a href="SessionManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary text-on-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">calendar_month</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Sessions</span>
+          </a>
+          <a href="../coach-attendance/AttendanceManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-navy-300 hover:bg-navy-800 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Attendance</span>
+          </a>
+          <a href="../coach-matches/MatchManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-navy-300 hover:bg-navy-800 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">scoreboard</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Matches</span>
+          </a>
+          <a href="../coach-ready-players/ReadyPlayers.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-navy-300 hover:bg-navy-800 hover:text-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Ready Players</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-navy-800">
+        <div class="rounded-lg bg-navy-800 p-3 flex flex-col gap-2">
+          <span class="font-label text-label-md text-navy-300 uppercase tracking-wider" data-design-text-token="label-md">Active Role</span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-title text-title-md text-on-primary" data-design-text-token="title-md">Coach Portal</span>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-secondary text-on-secondary">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Admin</span>
+            </span>
+          </div>
+          <div class="pt-2 border-t border-navy-700 flex items-center gap-2 text-navy-300">
+            <a href="../../screens/player-dashboard/PlayerDashboard.html" class="font-body text-body-sm hover:text-on-primary underline">Player View</a>
+            <span>·</span>
+            <a href="../../screens/scout-dashboard/ScoutDashboard.html" class="font-body text-body-sm hover:text-on-primary underline">Scout View</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-outline px-6 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileNav(true)" aria-label="Open navigation" class="lg:hidden p-2 rounded border border-outline text-primary hover:bg-surface-container">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Practice Sessions</h1>
+            <p class="font-body text-body-sm text-on-surface-variant hidden sm:block" data-design-text-token="body-sm">Dumka Sports Academy · Jharkhand</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Notifications" class="relative p-2 rounded-lg border border-outline text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-secondary text-on-secondary font-label text-label-md tabular-nums" aria-hidden="true">3</span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-3 border-l border-outline">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-title text-title-md shrink-0">RM</div>
+            <div class="hidden sm:block text-left">
+              <p class="font-title text-title-md text-primary leading-tight" data-design-text-token="title-md">Rajesh Murmu</p>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Head Coach</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- Toast -->
+        <div id="session-toast" role="status" class="hidden bg-success-container border border-success text-on-success-container rounded-lg px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">check_circle</span>
+            <span id="session-toast-msg" class="font-body text-body-md font-medium">New session opened.</span>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;session-toast&#39;).classList.add(&#39;hidden&#39;)" aria-label="Dismiss notification" class="p-1 rounded hover:bg-surface/40">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Top Controls -->
+        <section class="bg-surface border border-outline rounded-lg p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline text-headline-sm text-primary" data-design-text-token="headline-sm">Session Log</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Closed sessions are locked and feed player attendance percentages.</p>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;new-session-modal&#39;).showModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Open New Session</span>
+          </button>
+        </section>
+
+        <!-- Sessions Table -->
+        <section class="bg-surface border border-outline rounded-lg overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container border-b border-outline">
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase tracking-wider"><span class="font-label text-label-md">Session Date</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase tracking-wider"><span class="font-label text-label-md">Sport</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase tracking-wider"><span class="font-label text-label-md">Total Players</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase tracking-wider"><span class="font-label text-label-md">Present</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase tracking-wider"><span class="font-label text-label-md">Absent</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase tracking-wider"><span class="font-label text-label-md">Status</span></th>
+                  <th scope="col" class="px-4 py-3 text-on-surface-variant uppercase tracking-wider text-right"><span class="font-label text-label-md">Action</span></th>
+                </tr>
+              </thead>
+              <tbody id="sessions-tbody" class="divide-y divide-outline-variant">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Session Modal -->
+  <dialog id="new-session-modal" aria-labelledby="new-session-title" class="bg-surface text-on-surface border border-outline rounded-xl shadow-xl w-full max-w-md p-0 backdrop:bg-primary/50">
+    <form onsubmit="handleCreateSession(event)">
+      <header class="px-6 py-4 border-b border-outline flex items-start justify-between gap-4">
+        <div>
+          <h2 id="new-session-title" class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Open New Session</h2>
+          <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Create a practice session to mark player attendance.</p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;new-session-modal&#39;).close()" aria-label="Close dialog" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-container">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-6 flex flex-col gap-4">
+        <div>
+          <label for="session-date" class="block font-label text-label-md text-primary mb-1.5">Session Date</label>
+          <input id="session-date" type="date" required value="2026-12-04" class="w-full rounded border border-outline bg-surface px-3 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary">
+        </div>
+        <div>
+          <label for="session-sport" class="block font-label text-label-md text-primary mb-1.5">Sport</label>
+          <select id="session-sport" class="w-full rounded border border-outline bg-surface px-3 py-2 text-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary">
+            <option value="Football">Football (26 players)</option>
+            <option value="Cricket">Cricket (22 players)</option>
+          </select>
+        </div>
+      </div>
+
+      <footer class="px-6 py-4 bg-surface-container-low border-t border-outline flex items-center justify-end gap-3">
+        <button type="button" onclick="document.getElementById(&#39;new-session-modal&#39;).close()" class="px-4 py-2 rounded border border-outline bg-surface text-on-surface hover:bg-surface-container">
+          <span class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-4 py-2 rounded bg-secondary text-on-secondary hover:bg-primary">
+          <span class="font-label text-label-lg">Create Session</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    var sessions = [
+      { date: "04 Dec 2026", sport: "Football", total: 26, present: 20, absent: 6, status: "Open" },
+      { date: "03 Dec 2026", sport: "Cricket", total: 22, present: 19, absent: 3, status: "Closed" },
+      { date: "01 Dec 2026", sport: "Football", total: 26, present: 22, absent: 4, status: "Closed" },
+      { date: "29 Nov 2026", sport: "Cricket", total: 22, present: 18, absent: 4, status: "Closed" },
+      { date: "27 Nov 2026", sport: "Football", total: 26, present: 21, absent: 5, status: "Closed" },
+      { date: "25 Nov 2026", sport: "Cricket", total: 22, present: 15, absent: 7, status: "Closed" }
+    ];
+
+    function renderSessions() {
+      var tbody = document.getElementById('sessions-tbody');
+      tbody.innerHTML = sessions.map(function(s) {
+        var badge = s.status === "Open"
+          ? '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container"><span class="w-1.5 h-1.5 rounded-full bg-success"></span><span class="font-label text-label-md">Open</span></span>'
+          : '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant border border-outline"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">lock</span><span class="font-label text-label-md">Closed</span></span>';
+
+        return '<tr class="hover:bg-surface-container-low transition-colors duration-state-change">' +
+          '<td class="px-4 py-3.5 font-title text-title-md text-primary tabular-nums">' + s.date + '</td>' +
+          '<td class="px-4 py-3.5 font-body text-body-md text-on-surface">' + s.sport + '</td>' +
+          '<td class="px-4 py-3.5 font-body text-body-md text-primary tabular-nums">' + s.total + '</td>' +
+          '<td class="px-4 py-3.5 font-body text-body-md text-on-success-container font-medium tabular-nums">' + s.present + '</td>' +
+          '<td class="px-4 py-3.5 font-body text-body-md text-on-error-container font-medium tabular-nums">' + s.absent + '</td>' +
+          '<td class="px-4 py-3.5">' + badge + '</td>' +
+          '<td class="px-4 py-3.5 text-right"><a href="../coach-attendance/AttendanceManagement.html" class="inline-flex items-center px-3 py-1.5 rounded border border-outline text-primary hover:bg-surface-container font-label text-label-md">View Details</a></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function handleCreateSession(e) {
+      e.preventDefault();
+      var rawDate = document.getElementById('session-date').value;
+      var sport = document.getElementById('session-sport').value;
+      var total = sport === "Football" ? 26 : 22;
+      var formatted = rawDate ? new Date(rawDate + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '04 Dec 2026';
+      sessions.unshift({ date: formatted, sport: sport, total: total, present: 0, absent: 0, status: "Open" });
+      renderSessions();
+      document.getElementById('new-session-modal').close();
+      document.getElementById('session-toast-msg').textContent = 'Opened new ' + sport + ' session for ' + formatted + '.';
+      document.getElementById('session-toast').classList.remove('hidden');
+    }
+
+    function toggleMobileNav(open) {
+      var sidebar = document.getElementById('sidebar-nav');
+      var backdrop = document.getElementById('mobile-backdrop');
+      if (open) { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); }
+      else { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+    }
+
+    renderSessions();
+  </script>
+
+
+</body></html>
